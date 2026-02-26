@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+  <head>
+    <title>GCP Map with Variable Key</title>
+    <style>
+      #map {
+        height: 500px;
+        width: 100%;
+        border-radius: 12px;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 40px;
+      }
+      .config-box {
+        background: #eef;
+        padding: 10px;
+        border-left: 5px solid #4285f4;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>GCP API Configuration Example</h2>
+    <div class="config-box">
+      <p>
+        <strong>Status:</strong> Map initialized using variable-based script
+        loading.
+      </p>
+    </div>
+
+    <div id="map"></div>
+
+    <script>
+      // 1. YOUR VARIABLE DEFINITION
+      const MY_GCP_API_KEY = "AIzaSyCmA-RNexNzDbs6tKDhW3VcZ0t6txDWW0M";
+
+      // 2. THE APP LOGIC
+      async function initMap() {
+        const { Map } = await google.maps.importLibrary("maps");
+        const position = { lat: 40.7128, lng: -74.006 }; // New York City
+
+        new Map(document.getElementById("map"), {
+          zoom: 10,
+          center: position,
+          mapId: "DEMO_MAP_ID",
+        });
+      }
+
+      // 3. DYNAMIC SCRIPT LOADING
+      // Instead of a hardcoded <script> tag, we build it using the variable
+      function loadGoogleMaps() {
+        const script = document.createElement("script");
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${MY_GCP_API_KEY}&callback=initMap`;
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+
+      // Run the loader when the window finishes loading
+      window.onload = loadGoogleMaps;
+    </script>
+  </body>
+</html>
